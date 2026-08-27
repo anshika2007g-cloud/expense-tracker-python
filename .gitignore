@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Project data (generated at runtime — don't commit personal data)
+data/*.db
+visuals/*.png
+reports/*.csv
+reports/*.xlsx
+
+# Keep folder structure in git
+!data/.gitkeep
+!visuals/.gitkeep
+!reports/.gitkeep
+
+# OS/editor junk
+.DS_Store
+.vscode/
+.idea/
+*.swp
