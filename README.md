@@ -1,72 +1,63 @@
 # 💰 Expense Tracker & Financial Analyzer
 
-A menu-driven Python application to track income and expenses, store them in a SQLite database, analyze spending patterns with Pandas, and generate charts and exportable reports — built as a portfolio project for a Data Analyst role.
+**A Python-based project to manage income and expenses, analyze spending habits, and generate financial reports.**
 
----
+## 📌 About the Project
 
-## 📌 Project Overview
+I created this project to make managing personal income and expenses easier. Instead of maintaining financial records manually, this application allows users to store their transactions, track their spending, and understand where their money is going.
 
-Managing personal finances often means scattered notes or spreadsheets. This project solves that with a single terminal application that:
+While building this project, I worked with Python, SQLite, Pandas, and Matplotlib to understand how these technologies can be used together in a real-world application.
 
-- Records income and expense transactions in a persistent SQLite database
-- Lets you search, update, and delete past entries
-- Analyzes your data with Pandas (monthly trends, category breakdowns, savings)
-- Visualizes spending with Matplotlib charts
-- Exports clean reports to CSV or a multi-sheet Excel workbook
-
-It's designed with a **layered architecture** (data model → database → business logic → analysis → reporting) that mirrors how real-world data applications are structured.
-
----
+The project runs in the terminal and provides a simple menu through which users can manage and analyze their financial records.
 
 ## ✨ Features
 
-- ✅ Add Income / Add Expense
-- ✅ View all transactions
-- ✅ Search transactions (by keyword, category, or type)
-- ✅ Update existing transactions
-- ✅ Delete transactions
-- ✅ Monthly income vs. expense summary
-- ✅ Category-wise expense analysis
-- ✅ Auto-generated charts (bar, pie) saved as image files
-- ✅ Export full report to CSV or multi-sheet Excel
-- ✅ Input validation and error handling throughout
-- ✅ Unit-tested core logic
+- Add income and expense transactions.
+- View all previously added transactions.
+- Search transactions by category, keyword, or type.
+- Update existing transaction details.
+- Delete transactions when required.
+- View monthly income and expense summaries.
+- Analyze expenses based on categories.
+- Generate bar charts and pie charts.
+- Export financial reports in CSV and Excel formats.
+- Store transaction records permanently using SQLite.
+- Validate user input and handle common errors.
+- Run unit tests to check important functionalities.
 
----
-
-## 🛠️ Technologies Used
+## 🛠️ Technologies I Used
 
 | Technology | Purpose |
 |---|---|
-| Python 3 | Core language |
-| OOP (Classes) | Clean, modular code structure |
-| SQLite3 | Persistent local database |
-| Pandas | Data analysis & aggregation |
-| NumPy | Numerical calculations (averages, etc.) |
-| Matplotlib | Chart generation |
-| openpyxl | Excel export engine |
-| unittest | Automated testing |
+| Python 3 | Main programming language |
+| OOP | Organizing the code using classes |
+| SQLite3 | Storing transaction data |
+| Pandas | Analyzing financial data |
+| NumPy | Performing numerical calculations |
+| Matplotlib | Creating charts and visualizations |
+| openpyxl | Exporting reports to Excel |
+| unittest | Testing project functionality |
 
----
+## 🏗️ Project Structure
 
-## 🏗️ Project Architecture
+I divided the project into different files so that each part has its own responsibility.
 
-```
+```text
 expense-tracker-python/
 │
 ├── src/
-│   ├── main.py               # Menu-driven CLI - entry point
-│   ├── models.py             # Transaction class (data + validation)
-│   ├── database.py           # SQLite connection & queries
-│   ├── tracker.py            # ExpenseTracker - business logic
-│   ├── analyzer.py           # Analyzer - Pandas-based analysis
-│   └── report_generator.py   # Charts (Matplotlib) + CSV/Excel export
+│   ├── main.py
+│   ├── models.py
+│   ├── database.py
+│   ├── tracker.py
+│   ├── analyzer.py
+│   └── report_generator.py
 │
-├── data/                     # SQLite database file lives here (auto-created)
-├── visuals/                  # Generated chart images (.png)
-├── reports/                  # Exported CSV/Excel reports
+├── data/
+├── visuals/
+├── reports/
 ├── tests/
-│   └── test_tracker.py       # Unit tests
+│   └── test_tracker.py
 │
 ├── requirements.txt
 ├── README.md
@@ -74,71 +65,91 @@ expense-tracker-python/
 └── LICENSE
 ```
 
-**Why this structure?** Each file has one job:
-- `main.py` never touches SQL directly — it only calls `tracker.py`.
-- `database.py` is the *only* file with SQL queries — easy to audit and change.
-- `analyzer.py` and `report_generator.py` never touch the database — they only work with data already fetched, which keeps analysis logic reusable and testable.
+### What each file does
 
----
+- **main.py:** Displays the menu and takes input from the user.
+- **models.py:** Defines the transaction structure and handles validation.
+- **database.py:** Handles SQLite database operations.
+- **tracker.py:** Manages adding, viewing, searching, updating, and deleting transactions.
+- **analyzer.py:** Performs financial analysis using Pandas.
+- **report_generator.py:** Creates charts and exports reports.
+- **tests/:** Contains unit tests for checking the main functionality.
 
 ## 🗄️ Database Design
 
-Single table, `transactions`:
+I used SQLite to store all income and expense transactions.
 
-| Column | Type | Notes |
-|---|---|---|
-| transaction_id | INTEGER (PK, autoincrement) | Unique ID |
-| date | TEXT | Stored as `YYYY-MM-DD` |
-| transaction_type | TEXT | `'Income'` or `'Expense'` |
-| category | TEXT | e.g. Food, Rent, Salary |
-| description | TEXT | Optional note |
-| amount | REAL | Always stored as a positive number |
+The database contains a table named `transactions` with the following columns:
 
-All queries use **parameterized SQL** (`?` placeholders) to prevent SQL injection.
+| Column | Description |
+|---|---|
+| transaction_id | Unique ID for each transaction |
+| date | Date of the transaction |
+| transaction_type | Income or Expense |
+| category | Transaction category |
+| description | Additional details |
+| amount | Transaction amount |
 
----
+I used parameterized SQL queries to interact with the database safely.
 
-## ⚙️ How the Application Works
+## ⚙️ How the Project Works
 
-1. `main.py` displays a numbered menu and reads the user's choice.
-2. Based on the choice, it calls a method on `ExpenseTracker` (e.g. `add_transaction`, `search_transactions`).
-3. `ExpenseTracker` validates input via the `Transaction` class, then reads/writes through `Database`.
-4. For analysis (Monthly Summary, Category Analysis, Charts, Export), transactions are fetched and passed into `Analyzer`, which builds a Pandas DataFrame and computes the requested statistics.
-5. `ReportGenerator` takes the `Analyzer` output and either draws Matplotlib charts (saved to `visuals/`) or exports data to `reports/`.
+1. The application starts by displaying a menu.
+2. The user selects an option, such as adding income or recording an expense.
+3. The application validates the entered details.
+4. Transaction data is stored in the SQLite database.
+5. Pandas is used to analyze the stored financial records.
+6. Matplotlib generates charts to make spending patterns easier to understand.
+7. Users can export their financial data into CSV or Excel reports.
 
----
+## 💻 Installation & Setup
 
-## 💻 Installation
+**Requirements:** Python 3.9 or above.
 
-**Prerequisites:** Python 3.9+ installed.
+### 1. Clone the repository
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/<your-username>/expense-tracker-python.git
+git clone https://github.com/anshika2007g-cloud/expense-tracker-python.git
 cd expense-tracker-python
+```
 
-# 2. (Recommended) Create a virtual environment
+### 2. Create a virtual environment
+
+```bash
 python -m venv venv
-source venv/bin/activate      # On Windows: venv\Scripts\activate
+```
 
-# 3. Install dependencies
+### 3. Activate the virtual environment
+
+**Windows:**
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
+```bash
+source venv/bin/activate
+```
+
+### 4. Install the required libraries
+
+```bash
 pip install -r requirements.txt
 ```
 
----
+## ▶️ Run the Project
 
-## ▶️ How to Run
+Open the project folder and run:
 
 ```bash
-cd src
-python main.py
+python src/main.py
 ```
 
-You'll see a menu like this:
+The application will display a menu like this:
 
-```
+```text
 ==================================================
-   EXPENSE TRACKER & FINANCIAL ANALYZER
+       EXPENSE TRACKER & FINANCIAL ANALYZER
 ==================================================
  1. Add Income
  2. Add Expense
@@ -154,67 +165,72 @@ You'll see a menu like this:
 ==================================================
 ```
 
-The SQLite database file is created automatically at `data/expense_tracker.db` on first run — no manual setup needed.
+The database is created automatically when the application runs for the first time.
 
----
+## 🧪 Run Tests
 
-## 🧪 Running Tests
+I have included unit tests to check important project operations.
 
-From the project root:
+Run the tests using:
 
 ```bash
 python -m unittest tests.test_tracker -v
 ```
 
-All core logic (validation, add/search/update/delete, and analysis calculations) is covered by 18 unit tests.
+## 📊 Example Output
 
----
+**Adding an Expense:**
 
-## 📊 Example Usage
-
-```
+```text
 Enter your choice (1-11): 2
 
 --- Add Expense ---
 Date (YYYY-MM-DD): 2026-01-10
 Category: Rent
-Description (optional): Monthly rent
+Description: Monthly rent
 Amount: 15000
-✔ Expense added successfully with ID 3.
+
+Expense added successfully!
 ```
 
-```
-Enter your choice (1-11): 7
+**Monthly Summary:**
 
+```text
 --- Monthly Summary ---
-  month  total_income  total_expense  net_savings
-2026-01       50000.0        19400.0      30600.0
+
+  month    total_income    total_expense    net_savings
+  2026-01     50000.0         19400.0         30600.0
 ```
 
----
+## 🎯 What I Learned
 
-## 🖼️ Screenshots
+While working on this project, I got practical experience with:
 
-> _Add screenshots here after running the app locally, e.g.:_
+- Python programming and object-oriented concepts.
+- Connecting Python applications with SQLite databases.
+- Performing data analysis using Pandas and NumPy.
+- Creating data visualizations using Matplotlib.
+- Working with CSV and Excel files.
+- Organizing code into separate modules.
+- Writing unit tests and handling errors.
 
-- `docs/screenshot_menu.png` — Main menu
-- `docs/screenshot_summary.png` — Monthly summary output
-- `visuals/monthly_income_vs_expense.png` — Generated bar chart
-- `visuals/expense_distribution_pie.png` — Generated pie chart
-
----
+This project helped me understand how Python can be used not only for programming but also for solving practical data management and analysis problems.
 
 ## 🚀 Future Improvements
 
-- Add a budget-limit feature with alerts when a category exceeds a set threshold
-- Multi-user support with login/authentication
-- Recurring transactions (e.g. auto-log monthly rent)
-- Web dashboard version using Streamlit or Flask
-- Currency support beyond ₹ (INR)
-- Data backup/restore feature
+I would like to improve this project further by adding:
 
----
+- Monthly budget limits and spending alerts.
+- User login and authentication.
+- Automatic recurring transactions.
+- A web-based dashboard using Streamlit or Flask.
+- Support for multiple currencies.
+- Data backup and restore functionality.
 
 ## 📄 License
 
-This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License.
+
+---
+
+**Created by [Anshika Gupta](https://github.com/anshika2007g-cloud)**
